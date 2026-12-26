@@ -1,30 +1,15 @@
 import { COLUMNS, ROWS } from "./board";
 import { landingPiece, type GameState } from "./game";
-import { cellsOf, type PieceName } from "./pieces";
+import { COLORS, type BlockColors } from "./colors";
+import { cellsOf } from "./pieces";
 
 /** Every block is drawn as 8 by 8 art pixels. The browser scales the canvas up. */
-const BLOCK = 8;
+export const BLOCK = 8;
 export const BOARD_WIDTH = COLUMNS * BLOCK;
 export const BOARD_HEIGHT = ROWS * BLOCK;
 
 const BACKGROUND = "#0f0b20";
 const GRID = "#1a1536";
-
-interface BlockColors {
-  readonly main: string;
-  readonly light: string;
-  readonly dark: string;
-}
-
-const COLORS: Record<PieceName, BlockColors> = {
-  I: { main: "#5dcaa5", light: "#e1f5ee", dark: "#1d9e75" },
-  J: { main: "#378add", light: "#b5d4f4", dark: "#185fa5" },
-  L: { main: "#d85a30", light: "#f5c4b3", dark: "#993c1d" },
-  O: { main: "#fac775", light: "#faeeda", dark: "#ba7517" },
-  S: { main: "#97c459", light: "#eaf3de", dark: "#3b6d11" },
-  T: { main: "#afa9ec", light: "#eeedfe", dark: "#534ab7" },
-  Z: { main: "#d4537e", light: "#f4c0d1", dark: "#993556" },
-};
 
 /** Draws the whole board from scratch: background, grid, stack, guide, then the piece. */
 export function drawBoard(ctx: CanvasRenderingContext2D, state: GameState) {
