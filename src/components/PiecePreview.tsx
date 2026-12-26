@@ -19,7 +19,7 @@ export function PiecePreview({ name }: { name: PieceName }) {
       shapeRendering="crispEdges"
       role="img"
       aria-label={`${name} piece`}
-      className="w-16 lg:w-24 xl:w-32"
+      className="block w-16"
     >
       {rows.flatMap((row, y) =>
         row.map((filled, x) =>

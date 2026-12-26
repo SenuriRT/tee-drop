@@ -20,7 +20,7 @@ export function GameDialog({ title, children }: GameDialogProps) {
         role="dialog"
         aria-label={title}
         tabIndex={-1}
-        className="flex flex-col items-center gap-6 border-4 border-frame bg-panel p-6 outline-none md:p-8"
+        className="flex flex-col items-center gap-6 border-4 border-frame bg-panel p-6 outline-none md:p-8 short:gap-3 short:p-4"
       >
         <h2 className="font-title text-4xl whitespace-nowrap">{title}</h2>
         {children}

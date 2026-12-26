@@ -11,8 +11,11 @@ export const BOARD_HEIGHT = ROWS * BLOCK;
 const BACKGROUND = "#0f0b20";
 const GRID = "#1a1536";
 
-/** Draws the whole board from scratch: background, grid, stack, guide, then the piece. */
-export function drawBoard(ctx: CanvasRenderingContext2D, state: GameState) {
+/**
+ * Draws the whole board from scratch: background, grid, stack, guide, then the piece.
+ * The guide shows where the piece will land, and players can turn it off.
+ */
+export function drawBoard(ctx: CanvasRenderingContext2D, state: GameState, showGuide: boolean) {
   ctx.fillStyle = BACKGROUND;
   ctx.fillRect(0, 0, BOARD_WIDTH, BOARD_HEIGHT);
 
@@ -28,8 +31,20 @@ export function drawBoard(ctx: CanvasRenderingContext2D, state: GameState) {
 
   if (state.status === "over") return;
   const colors = COLORS[state.active.name];
-  for (const { x, y } of cellsOf(landingPiece(state))) drawGuide(ctx, x, y, colors);
+  if (showGuide) {
+    for (const { x, y } of cellsOf(landingPiece(state))) drawGuide(ctx, x, y, colors);
+  }
   for (const { x, y } of cellsOf(state.active)) drawBlock(ctx, x, y, colors);
+}
+
+/** Lights up cleared rows. Strength goes from 1 to 0 as the light fades. */
+export function drawFlash(
+  ctx: CanvasRenderingContext2D,
+  rows: readonly number[],
+  strength: number,
+) {
+  ctx.fillStyle = `rgb(255 240 210 / ${Math.min(strength, 1) * 0.8})`;
+  for (const y of rows) ctx.fillRect(0, y * BLOCK, BOARD_WIDTH, BLOCK);
 }
 
 function drawBlock(ctx: CanvasRenderingContext2D, x: number, y: number, colors: BlockColors) {

@@ -12,8 +12,8 @@ export function MenuButton({ children, onClick, main = false }: MenuButtonProps)
     <button
       type="button"
       onClick={onClick}
-      className={`min-h-11 cursor-pointer px-4 outline-gold hover:bg-frame/30 focus-visible:outline-2 ${
-        main ? "text-2xl text-gold" : "text-lg text-label"
+      className={`w-full px-6 whitespace-nowrap ${
+        main ? "pixel-button-main min-h-13 text-2xl" : "pixel-button min-h-11 text-lg"
       }`}
     >
       {children}

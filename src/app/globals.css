@@ -9,6 +9,46 @@
   --color-label: #c9c7ee;
   --color-gold: #ffd27a;
   --color-tee: #fff0d2;
+  --color-switch-on: #0f6e56;
+}
+
+/* Short windows, such as a phone on its side: short:hidden hides something there. */
+@custom-variant short (@media (max-height: 599px));
+
+/*
+ * Buttons are raised like the blocks: light on the top and left, dark on the bottom
+ * and right. Pressing one swaps the two, so it looks pushed in.
+ */
+@utility pixel-button {
+  --light: #9a93ea;
+  --dark: #26215c;
+  background-color: #4a42a0;
+  color: white;
+  cursor: pointer;
+  box-shadow:
+    inset 4px 4px 0 var(--light),
+    inset -4px -4px 0 var(--dark);
+  outline-offset: 4px;
+
+  &:hover {
+    filter: brightness(1.15);
+  }
+  &:active {
+    box-shadow:
+      inset 4px 4px 0 var(--dark),
+      inset -4px -4px 0 var(--light);
+  }
+  &:focus-visible {
+    outline: 2px solid white;
+  }
+}
+
+@utility pixel-button-main {
+  @apply pixel-button;
+  --light: #fff0d2;
+  --dark: #ba7517;
+  background-color: var(--color-gold);
+  color: var(--color-ink);
 }
 
 /* "inline" because these point at variables that next/font creates in layout.tsx. */
