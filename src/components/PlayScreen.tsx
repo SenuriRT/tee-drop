@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { saveScore, startSession, type SaveResult } from "@/app/actions";
 import { BOARD_HEIGHT, BOARD_WIDTH } from "@/game/drawBoard";
 import type { GameEvent } from "@/game/game";
 import { runGame, type GameControls, type GameSummary } from "@/game/runGame";
@@ -9,6 +10,7 @@ import { GameDialog } from "./GameDialog";
 import { GuideBox, GuideIconButton, GuideSwitch } from "./GuideSwitch";
 import { MenuButton } from "./MenuButton";
 import { NextBox } from "./NextBox";
+import { SaveScore } from "./SaveScore";
 import { StatsBox } from "./StatsBox";
 import { Tee, type TeeHandle } from "./Tee";
 import { useLandingGuide, useLandingGuideKey } from "./useLandingGuide";
@@ -22,6 +24,7 @@ const BEFORE_START: GameSummary = {
   next: [],
   danger: false,
   pieceIsLow: false,
+  durationMs: 0,
 };
 
 /** The boxes change color with each level, then start again. */
@@ -39,7 +42,12 @@ function moodFor({ status, danger }: GameSummary): Mood {
   return danger ? "panic" : "watch";
 }
 
-export function PlayScreen({ onQuit }: { onQuit: () => void }) {
+interface PlayScreenProps {
+  onQuit: () => void;
+  onShowScores: () => void;
+}
+
+export function PlayScreen({ onQuit, onShowScores }: PlayScreenProps) {
   const areaRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -47,6 +55,9 @@ export function PlayScreen({ onQuit }: { onQuit: () => void }) {
   const teeRef = useRef<TeeHandle>(null);
   const [game, setGame] = useState(BEFORE_START);
   const [guide] = useLandingGuide();
+  /** Where the saved score landed on the leaderboard. */
+  const [place, setPlace] = useState<number | null>(null);
+  const sessionRef = useRef<Promise<string | null>>(null);
   const [message, setMessage] = useState({ id: 0, text: "" });
 
   // Start the game when this screen appears, and stop it when the screen goes away.
@@ -54,6 +65,11 @@ export function PlayScreen({ onQuit }: { onQuit: () => void }) {
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
     const controls = runGame(ctx, {
+      onStart() {
+        setPlace(null);
+        // Without a connection the game still works, only saving doesn't.
+        sessionRef.current = startSession().catch(() => null);
+      },
       onChange: setGame,
       onEvent(event) {
         const combo = event.type === "linesCleared" ? event.combo : 1;
@@ -77,6 +93,12 @@ export function PlayScreen({ onQuit }: { onQuit: () => void }) {
   const resume = () => controlsRef.current?.resume();
   const restart = () => controlsRef.current?.restart();
 
+  async function save(name: string): Promise<SaveResult> {
+    const { score, lines, level, durationMs } = game;
+    return saveScore(await sessionRef.current, name, { score, lines, level, durationMs });
+  }
+
+  const canSave = game.score > 0 && place === null;
   const frameColor = LEVEL_FRAMES[(game.level - 1) % LEVEL_FRAMES.length];
 
   return (
@@ -168,11 +190,16 @@ export function PlayScreen({ onQuit }: { onQuit: () => void }) {
                 Level {game.level}, {game.lines} {game.lines === 1 ? "line" : "lines"}
               </dd>
             </dl>
-            <div className="flex w-full flex-col gap-3 short:gap-2">
-              <MenuButton main onClick={restart}>
+            {game.score > 0 && <SaveScore place={place} onSave={save} onSaved={setPlace} />}
+            <div className="flex w-full flex-col gap-3 short:flex-row short:gap-2">
+              <MenuButton main={!canSave} onClick={restart}>
                 Play again
               </MenuButton>
-              <MenuButton onClick={onQuit}>Title screen</MenuButton>
+              {place === null ? (
+                <MenuButton onClick={onQuit}>Title screen</MenuButton>
+              ) : (
+                <MenuButton onClick={onShowScores}>Leaderboard</MenuButton>
+              )}
             </div>
           </GameDialog>
         )}

@@ -38,6 +38,7 @@ export function useLandingGuideKey() {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+      if (event.target instanceof HTMLInputElement) return;
       if (event.key.toLowerCase() === "g") save(!read());
     }
     window.addEventListener("keydown", handleKeyDown);

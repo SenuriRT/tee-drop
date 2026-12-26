@@ -1,0 +1,2 @@
+ALTER TABLE "scores" DROP CONSTRAINT "player_name_is_three_letters";--> statement-breakpoint
+ALTER TABLE "scores" ADD CONSTRAINT "player_name_is_letters_and_numbers" CHECK ("scores"."player_name" ~ '^[A-Za-z0-9]{1,50}$');

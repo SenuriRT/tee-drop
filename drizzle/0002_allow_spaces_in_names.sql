@@ -1,0 +1,2 @@
+ALTER TABLE "scores" DROP CONSTRAINT "player_name_is_letters_and_numbers";--> statement-breakpoint
+ALTER TABLE "scores" ADD CONSTRAINT "player_name_is_valid" CHECK ("scores"."player_name" ~ '^[A-Za-z0-9]+( [A-Za-z0-9]+)*$' and length("scores"."player_name") <= 50);
