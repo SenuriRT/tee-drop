@@ -19,17 +19,20 @@ export function TitleScreen({ onStart, onShowScores }: TitleScreenProps) {
         </h1>
       </div>
 
-      <div className="flex flex-col items-center gap-6 border-4 border-frame bg-panel p-6 sm:p-8 short:gap-2 short:p-3">
-        <div className="flex w-full flex-col gap-3 short:flex-row">
-          <MenuButton main onClick={onStart}>
-            Press start
-          </MenuButton>
-          <MenuButton onClick={onShowScores}>Leaderboard</MenuButton>
+      {/* Side by side on wide screens, stacked on phones. */}
+      <div className="flex flex-col items-center gap-6 border-4 border-frame bg-panel p-6 sm:flex-row sm:gap-10 sm:p-8 short:p-3">
+        <div className="flex flex-col items-center gap-6 sm:order-last short:gap-2">
+          <div className="flex w-full flex-col gap-3 short:flex-row">
+            <MenuButton main onClick={onStart}>
+              Press start
+            </MenuButton>
+            <MenuButton onClick={onShowScores}>Leaderboard</MenuButton>
+          </div>
+          <GuideSwitch />
         </div>
-        <div className="short:hidden">
+        <div className="sm:border-r-4 sm:border-frame/40 sm:pr-10 short:hidden">
           <ControlsList />
         </div>
-        <GuideSwitch />
       </div>
     </div>
   );
