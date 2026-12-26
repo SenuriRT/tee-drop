@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* Each token here becomes Tailwind classes: --color-night gives bg-night, text-night, border-night. */
+@theme {
+  --color-night: #12142f;
+  --color-ink: #1a1433;
+  --color-panel: #0f0b20;
+  --color-frame: #7f77dd;
+  --color-label: #c9c7ee;
+  --color-gold: #ffd27a;
+  --color-tee: #fff0d2;
+}
+
+/* "inline" because these point at variables that next/font creates in layout.tsx. */
+@theme inline {
+  --font-title: var(--font-pixelify);
+  --font-body: var(--font-dotgothic);
+}
